@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- LIST VIEW -->
+    <record id="view_todo_task_list" model="ir.ui.view">
+        <field name="name">todo.task.list</field>
+        <field name="model">todo.task</field>
+        <field name="arch" type="xml">
+            <list string="To-Do Tasks">
+                <field name="name"/>
+                <field name="deadline"/>
+                <field name="priority"/>
+                <field name="is_done"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- FORM VIEW -->
+    <record id="view_todo_task_form" model="ir.ui.view">
+        <field name="name">todo.task.form</field>
+        <field name="model">todo.task</field>
+        <field name="arch" type="xml">
+            <form string="To-Do Task">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="description"/>
+                        <field name="deadline"/>
+                        <field name="priority"/>
+                        <field name="is_done"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ACTION -->
+    <record id="action_todo_task" model="ir.actions.act_window">
+        <field name="name">To-Do Tasks</field>
+        <field name="res_model">todo.task</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ROOT MENU -->
+    <menuitem id="menu_todo_root"
+              name="To-Do"
+              sequence="10"/>
+
+    <!-- TASKS MENU -->
+    <menuitem id="menu_todo_task"
+              name="Tasks"
+              parent="menu_todo_root"
+              action="action_todo_task"
+              sequence="10"/>
+
+    <!-- TEST MENU -->
+    <menuitem id="menu_todo_test"
+              name="Test Menu"
+              parent="menu_todo_root"
+              action="action_todo_task"
+              sequence="20"/>
+
+</odoo>
