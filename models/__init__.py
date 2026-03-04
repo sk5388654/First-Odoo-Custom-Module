@@ -1,1 +1,3 @@
-from . import models, todo
+from . import todo
+from . import sale_order_extension
+

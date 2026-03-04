@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- React Portal Template -->
+        <template id="react_portal" name="React Tasks Portal">
+            <t t-call="web.layout">
+                <div class="o_portal_wrap">
+                    <div class="container">
+                        <!-- React App Container -->
+                        <div id="root" style="min-height: 600px; margin: 50px 0;"></div>
+                    </div>
+                </div>
+                
+                <!-- Load React App Assets -->
+                <script src="/first_odoo_custom_module/static/dist/first_odoo_custom_module.js"></script>
+                <link rel="stylesheet" href="/first_odoo_custom_module/static/dist/first_odoo_custom_module.css"/>
+            </t>
+        </template>
+    </data>
+</odoo>

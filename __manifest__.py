@@ -1,34 +1,41 @@
 {
     'name': "todo_module",
 
-    'summary': "Short (1 phrase/line) summary of the module's purpose",
+    'summary': "Manage tasks and React portal integration",
 
     'description': """
-Long description of module's purpose
-    """,
-
+This module allows creating, viewing, and managing tasks with a React-based portal integrated into Odoo.
+""",
+    
     'author': "My Company",
     'website': "https://www.yourcompany.com",
 
-    # Categories can be used to filter modules in modules listing
-    # Check https://github.com/odoo/odoo/blob/15.0/odoo/addons/base/data/ir_module_category_data.xml
-    # for the full list
     'category': 'Uncategorized',
     'version': '0.1',
 
-    # any module necessary for this one to work correctly
-    'depends': ['base'],
+    # Dependencies
+    'depends': ['base', 'sale', 'website'],
 
-    # always loaded
+    # Always loaded
     'data': [
-        # 'security/ir.model.access.csv',
+        'security/ir.model.access.csv',
         'views/views.xml',
         'views/templates.xml',
-        'views/todo.xml'
+        'views/todo.xml',
+        'views/sale_order_views.xml',
+        'views/react_portal_template.xml',
+        'data/sequence.xml',
+        'views/todo_report.xml',
     ],
-    # only loaded in demonstration mode
+
+    # Only loaded in demo mode
     'demo': [
         'demo/demo.xml',
     ],
-}
 
+    # Post-init hook to build React app on module install
+    'post_init_hook': 'todo_module.Hooks.hooks.build_react_app',
+
+    'installable': True,
+    'application': True,
+}

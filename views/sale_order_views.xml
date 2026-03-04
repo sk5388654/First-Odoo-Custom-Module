@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_sale_order_form_inherit_details" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.details</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Add a new notebook page -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Custom Fields" name="custom_fields_tab">
+                    <group>
+                        <field name="details"/>
+                        <field name="test"/>
+                        <field name="status"/>
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

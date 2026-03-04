@@ -1,0 +1,163 @@
+.test-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40px 20px;
+}
+
+.test-container {
+  max-width: 900px;
+  margin: 0 auto;
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.test-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.test-header h1 {
+  font-size: 2.2em;
+  color: #333;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.test-header p {
+  color: #666;
+  font-size: 1.05em;
+}
+
+.test-content {
+  margin-bottom: 40px;
+}
+
+.test-card {
+  background: linear-gradient(135deg, #f8f9ff 0%, #f0f0ff 100%);
+  padding: 30px;
+  border-radius: 10px;
+  border: 2px solid #e0e0f0;
+  margin-bottom: 25px;
+}
+
+.test-card h2 {
+  color: #667eea;
+  margin-bottom: 15px;
+  font-size: 1.5em;
+  font-weight: 600;
+}
+
+.test-card p {
+  color: #555;
+  font-size: 1.05em;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+.test-features {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  border: 2px solid #e0e0f0;
+}
+
+.test-features h3 {
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 1.3em;
+  font-weight: 600;
+}
+
+.test-features ul {
+  list-style: none;
+  padding: 0;
+}
+
+.test-features li {
+  padding: 10px 0;
+  color: #555;
+  font-size: 1.05em;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.test-features li:last-child {
+  border-bottom: none;
+}
+
+.back-button {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1.05em;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.back-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.back-button:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .test-container {
+    padding: 25px;
+  }
+
+  .test-header h1 {
+    font-size: 1.8em;
+  }
+
+  .test-card {
+    padding: 20px;
+  }
+
+  .test-features {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .test-container {
+    padding: 18px;
+  }
+
+  .test-header h1 {
+    font-size: 1.5em;
+  }
+
+  .test-header p {
+    font-size: 0.95em;
+  }
+
+  .test-card {
+    padding: 15px;
+  }
+
+  .test-card h2 {
+    font-size: 1.3em;
+  }
+
+  .test-features {
+    padding: 15px;
+  }
+
+  .test-features h3 {
+    font-size: 1.1em;
+  }
+
+  .back-button {
+    padding: 14px;
+    font-size: 1em;
+  }
+}

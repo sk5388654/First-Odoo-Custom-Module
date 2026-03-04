@@ -7,30 +7,85 @@
         <field name="model">todo.task</field>
         <field name="arch" type="xml">
             <list string="To-Do Tasks">
-                <field name="name"/>
-                <field name="deadline"/>
-                <field name="priority"/>
-                <field name="is_done"/>
+                <!-- sequence column shows generated ID -->
+                <field name="sequence" string="ID" width="100"/>
+                <!-- width attributes help make the other columns narrower -->
+                <field name="name" width="180"/>
+                <field name="project_id"/>
+                <field name="deadline" width="120"/>
+                <field name="priority" width="80"/>
+                <field name="is_done" width="60"/>
+                <field name="status" width="120"/>
             </list>
         </field>
     </record>
 
     <!-- FORM VIEW -->
-    <record id="view_todo_task_form" model="ir.ui.view">
-        <field name="name">todo.task.form</field>
-        <field name="model">todo.task</field>
-        <field name="arch" type="xml">
-            <form string="To-Do Task">
-                <sheet>
+<record id="view_todo_task_form" model="ir.ui.view">
+    <field name="name">todo.task.form</field>
+    <field name="model">todo.task</field>
+    <field name="arch" type="xml">
+        <form string="To-Do Task">
+
+            <sheet>
+                <div class="oe_title">
+                    <h1>
+                        <field name="sequence" readonly="1"/>
+                        <span> </span>
+                        <field name="name"
+                               placeholder="Enter task title..."/>
+                    </h1>
+                </div>
+
+                <group>
                     <group>
-                        <field name="name"/>
-                        <field name="description"/>
                         <field name="deadline"/>
-                        <field name="priority"/>
+                        <field name="project_id"/>
+                    </group>
+
+                    <group>
+                        <field name="status" widget="radio"/>
+                        <field name="priority" widget="radio"/>
                         <field name="is_done"/>
                     </group>
-                </sheet>
-            </form>
+                </group>
+
+                <notebook>
+                    <page string="Description">
+                        <field name="description"
+                               nolabel="1"
+                               placeholder="Add detailed notes about this task..."/>
+                    </page>
+                </notebook>
+
+            </sheet>
+
+            <chatter/>
+
+        </form>
+    </field>
+</record>
+
+    <!-- SEARCH VIEW -->
+    <record id="view_todo_task_search" model="ir.ui.view">
+        <field name="name">todo.task.search</field>
+        <field name="model">todo.task</field>
+        <field name="arch" type="xml">
+            <search string="Tasks">
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="sequence"/>
+                <field name="description"/>
+                <field name="is_done"/>
+                <field name="active"/>
+                <field name="deadline"/>
+                <field name="status"/>
+                <field name="priority"/>
+                <!-- useful quick filters -->
+                <filter string="Done" name="filter_done" domain="[('is_done','=',True)]"/>
+                <filter string="Active" name="filter_active" domain="[('active','=',True)]"/>
+                <filter string="High Priority" name="filter_high_prio" domain="[('priority','=','2')]"/>
+            </search>
         </field>
     </record>
 
@@ -53,11 +108,78 @@
               action="action_todo_task"
               sequence="10"/>
 
-    <!-- TEST MENU -->
-    <menuitem id="menu_todo_test"
-              name="Test Menu"
-              parent="menu_todo_root"
-              action="action_todo_task"
-              sequence="20"/>
+    <!-- PROJECTS MENU (child of Tasks) -->
+    <record id="view_todo_project_search" model="ir.ui.view">
+        <field name="name">todo.project.search</field>
+        <field name="model">todo.project</field>
+        <field name="arch" type="xml">
+            <search string="Projects">
+                <field name="name"/>
+                <field name="status"/>
+                <filter string="New" name="proj_filter_new" domain="[('status','=','new')]"/>
+                <filter string="In Progress" name="proj_filter_prog" domain="[('status','=','in_progress')]"/>
+                <filter string="Done" name="proj_filter_done" domain="[('status','=','done')]"/>
+            </search>
+        </field>
+    </record>
 
+    <!-- PROJECT LIST VIEW -->
+    <record id="view_todo_project_list" model="ir.ui.view">
+        <field name="name">todo.project.list</field>
+        <field name="model">todo.project</field>
+        <field name="arch" type="xml">
+            <list string="To-Do Projects">
+                <field name="sequence" string="ID"/>
+                <field name="name"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- PROJECT FORM VIEW -->
+    <record id="view_todo_project_form" model="ir.ui.view">
+        <field name="name">todo.project.form</field>
+        <field name="model">todo.project</field>
+        <field name="arch" type="xml">
+            <form string="To-Do Project">
+                <sheet>
+                    <group>
+                        <field name="sequence" readonly="1"/>
+                        <field name="name"/>
+                        <field name="status"/>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- PROJECT ACTION -->
+    <record id="action_todo_project" model="ir.actions.act_window">
+        <field name="name">To-Do Projects</field>
+        <field name="res_model">todo.project</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_todo_project_search"/>
+    </record>
+
+    <menuitem id="menu_todo_project" name="Projects" parent="menu_todo_task"
+              action="action_todo_project" sequence="20"/>
+
+    <!-- REACT PORTAL ACTION -->
+    <record id="action_react_portal" model="ir.actions.act_url">
+        <field name="name">🚀 Access Portal</field>
+        <!-- serve the production build via Odoo on port 8069 -->
+        <field name="url">/first_odoo_custom_module/portal</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_react_portal"
+              name="Access Portal"
+              parent="menu_todo_root"
+              action="action_react_portal"
+              sequence="25"/>
 </odoo>
